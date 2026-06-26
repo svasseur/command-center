@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+build/
+out/
+release/
+.vscode/
+.idea/
+*.swp
+*.swo
+.cache/
+cache.db

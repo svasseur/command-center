@@ -1,0 +1,61 @@
+{
+  "name": "command-center",
+  "version": "0.1.0",
+  "description": "Tableau de commande centralisé pour macOS",
+  "main": "dist/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently --kill-others \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "node -e \"import('./dev-electron.mjs')\"",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "vite build",
+    "build:electron": "esbuild src/main/index.ts --bundle --platform=node --external:electron --external:better-sqlite3 --outfile=dist/main.js --format=cjs && esbuild src/main/preload.ts --bundle --platform=node --external:electron --outfile=dist/preload.js --format=cjs",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "better-sqlite3": "^9.2.2",
+    "dotenv": "^16.3.1",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.5.0",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "concurrently": "^8.2.2",
+    "electron": "^27.2.0",
+    "electron-builder": "^24.6.4",
+    "esbuild": "^0.20.1",
+    "postcss": "^8.4.32",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8"
+  },
+  "build": {
+    "appId": "fr.norsys.command-center",
+    "productName": "Command Center",
+    "directories": {
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    }
+  }
+}
