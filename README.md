@@ -18,6 +18,8 @@ Créez un fichier `.env` à la racine du projet :
 cp .env.example .env
 ```
 ![command](./command.png)
+Zabbix
+![zabbix](./zabbix.png)
 
 Remplissez les variables d'environnement :
 
