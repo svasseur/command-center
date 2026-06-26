@@ -17,6 +17,7 @@ Créez un fichier `.env` à la racine du projet :
 ```bash
 cp .env.example .env
 ```
+![command](./command.png)
 
 Remplissez les variables d'environnement :
 
@@ -34,8 +35,17 @@ REDMINE_API_KEY=your_api_key
 # Uptime/Infrastructure
 UPTIME_API_URL=https://uptime.example.com/api
 UPTIME_API_KEY=your_api_key
-```
 
+#zabbix 
+ZABBIX_URL=https://zabbix.example.com
+ZABBIX_API_TOKEN=zabbix_token
+
+# =sync settings en minutes 
+SYNC_MAIL=10
+SYNC_REDMINE=2
+SYNC_UPTIME=1
+SYNC_ZABBIX=1
+```
 ### 3. Lancer l'application en développement
 
 ```bash
